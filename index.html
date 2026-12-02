@@ -1,1 +1,306 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK99CRIKT.COM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#100d20;color:white}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px;background:#8b5cf6;color:white;font-weight:bold}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #51456e;border-radius:10px;background:#211a35;color:white}
+.hidden{display:none!important}
+header{padding:18px;background:#211936;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:#c4a5ff}
+main{padding:18px;max-width:900px;margin:auto}
+.panel,.card{background:#211a35;border:1px solid #40345c;border-radius:15px;padding:17px;margin:12px 0}
+.auth{max-width:420px;margin:10vh auto;padding:25px;background:#211a35;border-radius:18px}
+h2{color:#c4a5ff}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+nav button{background:#30234b}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.game{background:#30234b;border-radius:14px;padding:17px;text-align:center}
+.game button{width:100%;margin-top:10px}
+.small{color:#b9adc9;font-size:13px}
+a{color:#c4a5ff}
+@media(max-width:500px){.grid{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN / REGISTER -->
+<section id="authPage" class="auth">
+  <h1 class="logo">RK99CRIKT.COM</h1>
+  <h2 id="authTitle">Login</h2>
+  <input id="username" placeholder="अपना नाम या यूज़रनेम">
+  <input id="email" type="email" placeholder="ईमेल (रजिस्टर के लिए)">
+  <input id="password" type="password" placeholder="पासवर्ड">
+  <button style="width:100%" onclick="login()">Login</button>
+  <button style="width:100%;margin-top:9px;background:#51416f" onclick="register()">Create Account / Register</button>
+  <p class="small">यह केवल फ्रंट-एंड डेमो है। इसमें असली सुरक्षित अकाउंट सिस्टम नहीं है।</p>
+</section>
+
+<!-- MAIN WEBSITE -->
+<section id="site" class="hidden">
+<header>
+  <div class="logo">RK99CRIKT.COM</div>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<main>
+  <h2 id="welcome">Welcome!</h2>
+  <p class="small">आपका फ्री गेमिंग डैशबोर्ड</p>
+
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('wallet')">Wallet</button>
+    <button onclick="showPage('referral')">Referral</button>
+    <button onclick="showPage('profile')">Profile</button>
+    <button onclick="showPage('leaderboard')">Leaderboard</button>
+    <button onclick="showPage('settings')">Settings</button>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="page">
+    <div class="panel">
+      <h2>🎮 Games Zone</h2>
+      <p>फ्री गेम खेलें और मनोरंजन करें।</p>
+      <p>आपके वर्चुअल कॉइन्स: <b id="coins">1000</b></p>
+    </div>
+    <div class="grid">
+      <div class="game">
+        <h2>🐔 Chicken Road</h2>
+        <p class="small">मुर्गी को रास्ता पार करवाएँ।</p>
+        <button onclick="playChicken()">Play Game</button>
+      </div>
+      <div class="game">
+        <h2>✈️ Sky Flight</h2>
+        <p class="small">फ्री फ्लाइट गेम।</p>
+        <button onclick="playFlight()">Play Game</button>
+      </div>
+      <div class="game">
+        <h2>🃏 Teen Patti</h2>
+        <p class="small">बिना पैसे वाला कार्ड गेम।</p>
+        <button onclick="playCards()">Play Game</button>
+      </div>
+      <div class="game">
+        <h2>🎴 Card Match</h2>
+        <p class="small">कार्ड मिलाने का गेम।</p>
+        <button onclick="playMatch()">Play Game</button>
+      </div>
+      <div class="game">
+        <h2>🎯 Lucky Number</h2>
+        <p class="small">नंबर पहचानने का फ्री गेम।</p>
+        <button onclick="playNumber()">Play Game</button>
+      </div>
+      <div class="game">
+        <h2>⚡ Reaction Test</h2>
+        <p class="small">अपनी प्रतिक्रिया की गति जाँचें।</p>
+        <button onclick="playReaction()">Play Game</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>🏏 Cricket</h2>
+      <p>क्रिकेट स्कोर और अपडेट देखने के लिए:</p>
+      <a href="https://www.cricbuzz.com/" target="_blank">Open Cricket Updates</a>
+    </div>
+  </section>
+
+  <!-- WALLET -->
+  <section id="wallet" class="page hidden">
+    <div class="panel">
+      <h2>👛 Virtual Wallet</h2>
+      <h1 id="walletCoins">1000 Coins</h1>
+      <p class="small">ये केवल डेमो वर्चुअल कॉइन्स हैं। इनका कोई असली पैसों का मूल्य नहीं है।</p>
+      <button onclick="showPage('home')">Play Free Games</button>
+    </div>
+  </section>
+
+  <!-- REFERRAL -->
+  <section id="referral" class="page hidden">
+    <div class="panel">
+      <h2>🎁 Referral Code</h2>
+      <p>आपका डेमो रेफरल कोड:</p>
+      <h1 id="refCode">RK99-DEMO</h1>
+      <button onclick="copyReferral()">Copy Code</button>
+      <p class="small">यह अभी केवल दिखाने और कॉपी करने वाला डेमो है।</p>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" class="page hidden">
+    <div class="panel">
+      <h2>👤 My Profile</h2>
+      <p>Username: <b id="profileName"></b></p>
+      <p>Account: Demo Account</p>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="leaderboard" class="page hidden">
+    <div class="panel">
+      <h2>🏆 Leaderboard</h2>
+      <p>1. Player One — 500 Points</p>
+      <p>2. Player Two — 400 Points</p>
+      <p>3. You — Demo Player</p>
+      <p class="small">यह नमूना लीडरबोर्ड है, लाइव खिलाड़ियों का डेटा नहीं।</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="page hidden">
+    <div class="panel">
+      <h2>⚙️ Settings</h2>
+      <p>Website: RK99CRIKT.COM</p>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </section>
+
+  <!-- GAME AREA -->
+  <section id="gameArea" class="panel hidden">
+    <h2 id="gameTitle">Game</h2>
+    <p id="gameText"></p>
+    <div id="gameControls"></div>
+    <button style="margin-top:15px" onclick="showPage('home')">Back to Home</button>
+  </section>
+</main>
+</section>
+
+<script>
+let player = "";
+let coins = 1000;
+let secretNumber = 0;
+
+function login(){
+  let name=document.getElementById("username").value.trim();
+  if(!name){alert("अपना यूज़रनेम लिखें");return;}
+  player=name;
+  openSite();
+}
+
+function register(){
+  let name=document.getElementById("username").value.trim();
+  let email=document.getElementById("email").value.trim();
+  let pass=document.getElementById("password").value;
+  if(!name||!email||!pass){alert("सभी जानकारी भरें");return;}
+  player=name;
+  openSite();
+  alert("डेमो रजिस्ट्रेशन सफल!");
+}
+
+function openSite(){
+  document.getElementById("authPage").classList.add("hidden");
+  document.getElementById("site").classList.remove("hidden");
+  document.getElementById("welcome").innerText="Welcome, "+player+"!";
+  document.getElementById("profileName").innerText=player;
+  document.getElementById("refCode").innerText="RK99-"+player.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
+  updateCoins();
+  showPage("home");
+}
+
+function logout(){
+  player="";
+  document.getElementById("site").classList.add("hidden");
+  document.getElementById("authPage").classList.remove("hidden");
+}
+
+function showPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  document.getElementById("gameArea").classList.add("hidden");
+  document.getElementById(page).classList.remove("hidden");
+}
+
+function updateCoins(){
+  document.getElementById("coins").innerText=coins;
+  document.getElementById("walletCoins").innerText=coins+" Coins";
+}
+
+function openGame(title,text,html){
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  document.getElementById("gameArea").classList.remove("hidden");
+  document.getElementById("gameTitle").innerText=title;
+  document.getElementById("gameText").innerText=text;
+  document.getElementById("gameControls").innerHTML=html;
+}
+
+function playChicken(){
+  openGame("🐔 Chicken Road","कितने कदम चलना है?",`
+    <button onclick="chickenStep()">एक कदम आगे</button>
+    <p id="chickenResult"></p>`);
+}
+function chickenStep(){
+  let step=Math.floor(Math.random()*3)+1;
+  document.getElementById("chickenResult").innerText=
+    "🐔 आपने "+step+" कदम आगे बढ़ाए!";
+}
+
+function playFlight(){
+  openGame("✈️ Sky Flight","फ्री फ्लाइट गेम शुरू करें।",`
+    <button onclick="flightStart()">Start Flight</button>
+    <p id="flightResult"></p>`);
+}
+function flightStart(){
+  document.getElementById("flightResult").innerText=
+    "✈️ आपका विमान उड़ान भर रहा है! शानदार खेल!";
+}
+
+function playCards(){
+  openGame("🃏 Teen Patti Demo","तीन कार्ड देखें। इसमें कोई दांव या पैसे नहीं हैं।",`
+    <button onclick="dealCards()">तीन कार्ड बाँटें</button>
+    <h2 id="cardsResult"></h2>`);
+}
+function dealCards(){
+  let cards=["A♠","K♥","Q♦","J♣","10♠","9♥","8♦","7♣"];
+  let result=[];
+  for(let i=0;i<3;i++)result.push(cards[Math.floor(Math.random()*cards.length)]);
+  document.getElementById("cardsResult").innerText=result.join("  ");
+}
+
+function playMatch(){
+  let symbols=["🍎","🍋","🍇","🍎","🍋","🍇"];
+  symbols.sort(()=>Math.random()-.5);
+  openGame("🎴 Card Match","सभी कार्ड के चिन्ह देखें।",`
+    <div class="grid">${symbols.map(x=>`<div class="game">${x}</div>`).join("")}</div>`);
+}
+
+function playNumber(){
+  secretNumber=Math.floor(Math.random()*5)+1;
+  openGame("🎯 Lucky Number","1 से 5 के बीच नंबर चुनें।",`
+    <input id="guessInput" type="number" min="1" max="5" placeholder="अपना नंबर लिखें">
+    <button onclick="checkNumber()">Check</button>
+    <p id="guessResult"></p>`);
+}
+function checkNumber(){
+  let guess=Number(document.getElementById("guessInput").value);
+  document.getElementById("guessResult").innerText=
+    guess===secretNumber?"सही जवाब! 🎉":"फिर कोशिश करें। सही नंबर "+secretNumber+" था।";
+}
+
+function playReaction(){
+  openGame("⚡ Reaction Test","बटन दबाकर अपना टेस्ट शुरू करें।",`
+    <button onclick="reactionStart()">Start Test</button>
+    <p id="reactionResult"></p>`);
+}
+function reactionStart(){
+  let start=Date.now();
+  document.getElementById("reactionResult").innerText="टेस्ट शुरू! अभी बटन दबाएँ।";
+  document.getElementById("gameControls").innerHTML+=
+    `<button onclick="reactionEnd(${start})">अब दबाएँ</button>`;
+}
+function reactionEnd(start){
+  document.getElementById("reactionResult").innerText=
+    "आपका समय: "+(Date.now()-start)+" मिलीसेकंड";
+}
+
+function copyReferral(){
+  let code=document.getElementById("refCode").innerText;
+  navigator.clipboard.writeText(code)
+    .then(()=>alert("Referral code copied!"))
+    .catch(()=>alert("Code: "+code));
+}
+</script>
+</body>
+  </html>
+  
